@@ -1,0 +1,12 @@
+TJ GAMES CONTROL — PUBLICAÇÃO
+
+1. Abra supabase-config.js e preencha a URL e a chave pública anon/publishable do seu projeto.
+2. No Supabase, execute database/schema.sql em SQL Editor.
+3. Confirme o usuário tj.gamer2812@gmail.com em Authentication > Users.
+4. Configure Site URL e Redirect URLs com o endereço real do GitHub Pages.
+5. Envie TODO o conteúdo da pasta TJ_GAMES_CONTROL para a raiz do repositório.
+6. Ative/confirme Realtime para public.app_state.
+7. Abra o site e teste login, computadores, início/fim de sessão, caixa e relatórios.
+
+IMPORTANTE: não use a chave service_role/secret no frontend. Não compartilhe a senha administrativa.
+A tela separada de clientes foi retirada. O nome do cliente continua sendo solicitado ao iniciar uma sessão para identificar o registro no histórico.
