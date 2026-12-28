@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body_class %}photo-background{% endblock %}{% block body %}
+<div class="clientbox"><div class="brand">TJ GAMES <span>CONTROL</span></div><h1>Acesse sua sessão</h1><p>Entre com seu usuário e senha para iniciar o tempo.</p>
+<div id="login"><label>Computador</label><select id="machine">{% for m in machines %}<option value="{{m.id}}">{{m.name}}</option>{% endfor %}</select>
+<label>Usuário</label><input id="username" autocomplete="username"><label>Senha</label><input id="password" type="password" autocomplete="current-password">
+<button onclick="startSession()">INICIAR SESSÃO</button></div>
+<div id="active" hidden><div class="activepill">SESSÃO ATIVA</div><h2 id="clientName"></h2><p id="machineName"></p><div class="timer" id="timer">00:00:00</div><p>Tempo decorrido</p><button class="danger" onclick="endSession()">ENCERRAR SESSÃO</button><p class="hint">Ao encerrar, o valor será enviado ao caixa como pagamento pendente.</p></div>
+<p id="msg" class="msg"></p></div>
+<script>
+let startedAt=null, ticker=null;
+async function startSession(){let msg=document.getElementById('msg');try{let r=await fetch('/api/client/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({machine_id:document.getElementById('machine').value,username:document.getElementById('username').value,password:document.getElementById('password').value})});let j=await r.json();if(!r.ok)throw Error(j.error);showActive(j)}catch(e){msg.textContent=e.message}}
+function showActive(j){startedAt=new Date(j.started_at);document.getElementById('login').hidden=true;document.getElementById('active').hidden=false;document.getElementById('clientName').textContent=j.client;document.getElementById('machineName').textContent=j.machine;tick();ticker=setInterval(tick,1000)}
+function tick(){let s=Math.max(0,Math.floor((Date.now()-startedAt.getTime())/1000));let h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');document.getElementById('timer').textContent=`${h}:${m}:${x}`}
+async function endSession(){if(!confirm('Deseja encerrar sua sessão?'))return;try{let r=await fetch('/api/client/end',{method:'POST'});let j=await r.json();if(!r.ok)throw Error(j.error);clearInterval(ticker);document.getElementById('active').hidden=true;document.getElementById('login').hidden=false;document.getElementById('msg').textContent='Sessão encerrada. Valor registrado como pendente: R$ '+Number(j.amount).toFixed(2).replace('.',',')}catch(e){document.getElementById('msg').textContent=e.message}}
+</script>{% endblock %}
