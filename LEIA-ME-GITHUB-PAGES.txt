@@ -1,0 +1,16 @@
+TJ GAMES • GITHUB PAGES • TODOS OS ARQUIVOS NA RAIZ
+
+Extraia o ZIP e envie TODOS os arquivos diretamente para a raiz do repositório.
+Não envie pastas. O site usa index.html, app.js, style.css, supabase-config.js e manifest.webmanifest.
+
+No GitHub: Settings > Pages > Deploy from a branch > main > /(root).
+
+Para sincronizar dispositivos:
+1. Crie um projeto Supabase.
+2. Execute schema.sql no SQL Editor.
+3. Copie Project URL e anon/public key para supabase-config.js.
+4. Configure a URL do GitHub Pages em Authentication > URL Configuration.
+5. Cadastre/entre com a mesma conta nos dispositivos.
+
+Nunca use a chave service_role no navegador.
+Os arquivos template-*.html, app.py, requirements.txt e .bat são arquivos da versão servidor original/apoio; o GitHub Pages executa a versão estática index.html + app.js.
